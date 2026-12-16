@@ -1,0 +1,352 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;">HTML
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandbox - Bình Dân Học Vụ Số 360° | TH Cây Gáo B</title>
+  <style>
+    :root {
+      --primary: #0b5ed7;
+      --success: #157347;
+      --danger: #dc3545;
+      --warning: #ffc107;
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --text: #1a202c;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: #cbd5e1;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+    }
+    .sandbox-banner {
+      background: #fff3cd;
+      color: #664d03;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 2px solid #ffecb5;
+    }
+    .header {
+      background: linear-gradient(135deg, #0b5ed7, #084298);
+      color: white;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .header h1 { margin: 0; font-size: 20px; letter-spacing: 0.3px; }
+    .header p { margin: 6px 0 0; font-size: 14px; opacity: 0.92; }
+
+    .tabs {
+      display: flex;
+      background: white;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 14px 8px;
+      border: none;
+      background: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      border-bottom: 4px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .content { padding: 16px; flex: 1; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    .step-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    h2 { margin: 0 0 12px; font-size: 19px; color: var(--text); }
+    label { display: block; font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      font-size: 17px;
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      color: white;
+      background: var(--primary);
+      position: relative;
+      transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-success { background: var(--success); }
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      margin-top: 10px;
+    }
+
+    /* Mũi tên đỏ hướng dẫn trực quan */
+    .guide-pointer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 2px dashed #ef4444;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 16px;
+    }
+    .bill-row strong { color: #0f172a; }
+    .hidden { display: none; }
+
+    .sample-chip {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .sample-chip:hover { border-color: var(--primary); background: #eff6ff; }
+
+    .result-box {
+      padding: 16px;
+      border-radius: 14px;
+      margin-top: 14px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .result-danger {
+      background: #fef2f2;
+      border: 2px solid #dc2626;
+      color: #7f1d1d;
+    }
+    .result-safe {
+      background: #f0fdf4;
+      border: 2px solid #16a34a;
+      color: #14532d;
+    }
+    .footer {
+      text-align: center;
+      padding: 12px;
+      font-size: 13px;
+      color: #64748b;
+      background: white;
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="sandbox-banner">
+      🛡️ CHẾ ĐỘ TẬP THAO TÁC GIẢ LẬP (SANDBOX) – KHÔNG MẤT TIỀN THẬT
+    </div>
+
+    <div class="header">
+      <h1>BÌNH DÂN HỌC VỤ SỐ 360°</h1>
+      <p>Chi đoàn Trường Tiểu học Cây Gáo B – TP. Đồng Nai</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabPayBtn" onclick="switchTab('pay')">
+        1. Tập Nộp Học Phí
+      </button>
+      <button class="tab-btn" id="tabScamBtn" onclick="switchTab('scam')">
+        2. AI Chống Lừa Đảo
+      </button>
+    </div>
+
+    <!-- PHÂN HỆ 1: SANDBOX THANH TOÁN HỌC PHÍ -->
+    <div class="content" id="paySection">
+      <!-- Bước 1 -->
+      <div class="card" id="payStep1">
+        <span class="step-badge">Bước 1 / 3: Tra cứu học sinh</span>
+        <h2>Nhập mã học sinh để tập tra cứu</h2>
+        <div class="guide-pointer">
+          👉 Mũi tên hướng dẫn: Bấm nút "TRA CỨU MẪU" bên dưới (đã điền sẵn mã giả định)
+        </div>
+        <label for="studentId">Mã định danh học sinh (Dữ liệu mẫu):</label>
+        <input type="text" id="studentId" value="CGB-44-2026 (Em Nguyễn Minh An - Lớp 4.4)" readonly />
+        <button class="btn" onclick="goPayStep(2)">TRA CỨU MẪU ➜</button>
+      </div>
+
+      <!-- Bước 2 -->
+      <div class="card hidden" id="payStep2">
+        <span class="step-badge">Bước 2 / 3: Kiểm tra thông tin</span>
+        <h2>Phiếu báo thu giả lập (Tháng 12/2026)</h2>
+        <div class="bill-row"><span>Học sinh:</span><strong>Nguyễn Minh An (Lớp 4.4)</strong></div>
+        <div class="bill-row"><span>Trường:</span><strong>Tiểu học Cây Gáo B</strong></div>
+        <div class="bill-row"><span>Tiền bán trú & học phẩm:</span><strong>450.000 đ (Tiền ảo)</strong></div>
+        <div class="bill-row"><span>Trạng thái:</span><strong style="color:#d97706;">Chờ tập thanh toán</strong></div>
+        <br />
+        <div class="guide-pointer">
+          👉 Mũi tên hướng dẫn: Kiểm tra đúng tên con, sau đó bấm nút màu xanh để tập chuyển khoản
+        </div>
+        <button class="btn btn-success" onclick="goPayStep(3)">XÁC NHẬN TẬP THANH TOÁN ✓</button>
+        <button class="btn btn-outline" onclick="goPayStep(1)">⬅ Quay lại bước 1</button>
+      </div>
+
+      <!-- Bước 3 -->
+      <div class="card hidden" id="payStep3" style="text-align:center;">
+        <div style="font-size:54px;">🎉</div>
+        <h2 style="color:var(--success); font-size:22px;">THỰC HÀNH THÀNH CÔNG!</h2>
+        <p style="font-size:16px; line-height:1.5;">
+          Chúc mừng Phụ huynh đã hoàn thành kỹ năng <strong>Thanh toán học phí không tiền mặt</strong>.<br />
+          <em>(Lưu ý: Đây là giao diện Sandbox mô phỏng, tài khoản ngân hàng của quý vị không bị trừ tiền).</em>
+        </p>
+        <div style="background:#eff6ff; padding:12px; border-radius:12px; margin:14px 0; font-weight:700; color:#1e40af;">
+          🏅 +1 Huy hiệu trên Hộ chiếu Công dân số
+        </div>
+        <button class="btn" onclick="goPayStep(1)">TẬP LẠI TỪ ĐẦU ↻</button>
+      </div>
+    </div>
+
+    <!-- PHÂN HỆ 2: AI LÁ CHẮN SỐ CHỐNG LỪA ĐẢO -->
+    <div class="content hidden" id="scamSection">
+      <div class="card">
+        <span class="step-badge">Trợ lý AI "Lá chắn số" (3 giây)</span>
+        <h2>Kiểm tra tin nhắn / đường link lạ</h2>
+        <div class="guide-pointer">
+          👉 Chọn 1 tin nhắn mẫu bên dưới hoặc dán tin nhắn bất kỳ để AI kiểm tra giúp bác:
+        </div>
+
+        <button class="sample-chip" onclick="fillSample('scam1')">
+          📩 <strong>Mẫu 1:</strong> "Canh bao: Tai khoan VNeID cua ban bi loi. Bam vao http://vneid-capnhat-gia.xyz de xac minh ngay..."
+        </button>
+        <button class="sample-chip" onclick="fillSample('scam2')">
+          📩 <strong>Mẫu 2:</strong> "Chuc mung quy khach trung thuong 50 trieu dong. Chuyen phi ho so 500k de nhan qua..."
+        </button>
+        <button class="sample-chip" onclick="fillSample('safe1')">
+          📩 <strong>Mẫu 3:</strong> "TH Cay Gao B thong bao: Chieu thu Nam 16h30 moi phu huynh tham gia Tram Binh dan hoc vu so tai cong truong."
+        </button>
+
+        <textarea id="msgInput" rows="3" placeholder="Dán nội dung tin nhắn hoặc đường link nghi ngờ vào đây..."></textarea>
+        <button class="btn btn-success" onclick="analyzeMessage()">🔍 KIỂM TRA AN TOÀN NGAY</button>
+
+        <div id="aiResult" class="hidden"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Mô hình dự thi "Hành trình Vườn ươm Ý tưởng số" năm 2026<br />
+      Đoàn viên Chi đoàn Trường Tiểu học Cây Gáo B
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      document.getElementById('paySection').classList.toggle('hidden', tab !== 'pay');
+      document.getElementById('scamSection').classList.toggle('hidden', tab !== 'scam');
+      document.getElementById('tabPayBtn').classList.toggle('active', tab === 'pay');
+      document.getElementById('tabScamBtn').classList.toggle('active', tab === 'scam');
+    }
+
+    function goPayStep(step) {
+      document.getElementById('payStep1').classList.add('hidden');
+      document.getElementById('payStep2').classList.add('hidden');
+      document.getElementById('payStep3').classList.add('hidden');
+      document.getElementById('payStep' + step).classList.remove('hidden');
+    }
+
+    function fillSample(type) {
+      const samples = {
+        scam1: "Canh bao: Tai khoan VNeID cua ban bi loi. Bam vao http://vneid-capnhat-gia.xyz de xac minh ngay neu khong se bi khoa tai khoan ngan hang.",
+        scam2: "Chuc mung quy khach trung thuong 50 trieu dong tu chuong trinh tri an. Vui long chuyen truoc 500.000d phi ho so va cung cap ma OTP.",
+        safe1: "TH Cay Gao B thong bao: Chieu thu Nam 16h30 moi phu huynh tham gia Tram Binh dan hoc vu so tai cong truong."
+      };
+      document.getElementById('msgInput').value = samples[type];
+      analyzeMessage();
+    }
+
+    function analyzeMessage() {
+      const text = document.getElementById('msgInput').value.trim().toLowerCase();
+      const box = document.getElementById('aiResult');
+      if (!text) {
+        alert("Bác vui lòng chọn 1 tin nhắn mẫu hoặc nhập nội dung cần kiểm tra nhé!");
+        return;
+      }
+      box.classList.remove('hidden', 'result-danger', 'result-safe');
+
+      const scamKeywords = ['http://', '.xyz', 'trung thuong', 'otp', 'khoa tai khoan', 'chuyen truoc', 'phi ho so', 'xac minh ngay', 'cong an'];
+      const isScam = scamKeywords.some(kw => text.includes(kw));
+
+      if (isScam) {
+        box.classList.add('result-danger');
+        box.innerHTML = `
+          <div style="font-size:20px; font-weight:800; margin-bottom:6px;">🚨 CẢNH BÁO NGUY HIỂM: DẤU HIỆU LỪA ĐẢO!</div>
+          <p style="margin:0;"><strong>Gia sư AI nhắc bác:</strong> Tin nhắn này chứa đường link lạ hoặc yêu cầu cung cấp mã OTP / chuyển tiền trước. Cơ quan Công an và nhà trường <strong>không bao giờ</strong> yêu cầu người dân bấm vào link lạ để xác minh.</p>
+          <p style="margin:8px 0 0;">👉 <strong>Hành động:</strong> Tuyệt đối KHÔNG bấm link, xóa tin nhắn ngay hoặc gọi Đội hình Áo xanh TH Cây Gáo B hỗ trợ!</p>
+        `;
+      } else {
+        box.classList.add('result-safe');
+        box.innerHTML = `
+          <div style="font-size:20px; font-weight:800; margin-bottom:6px;">✅ TIN NHẮN AN TOÀN</div>
+          <p style="margin:0;"><strong>Gia sư AI kiểm tra:</strong> Nội dung không chứa đường link độc hại hay yêu cầu chuyển tiền/mã OTP bất thường. Đây là thông báo sinh hoạt bình thường.</p>
+        `;
+      }
+    }
+  </script>
+</body>
+</html></pre>
+        </body>
+    </html>
